@@ -118,3 +118,27 @@ news to family and loved ones. The two lines stack, so keep them short.
 Artwork, video and illustrations are the Mithaq "Lace" template's own assets.
 Arabic fonts are Amiri, Aref Ruqaa and IBM Plex Sans Arabic, all under the SIL
 Open Font License.
+
+## Deployment
+
+The invitation is published with **GitHub Pages** from this repository:
+
+**https://hazemsa09.github.io/wedding-invitation/**
+
+That address redirects to the account's custom domain,
+`http://hazemsaadah.me/wedding-invitation/`.
+
+It is not on Vercel. A deployment there works, but Jordanian ISPs block the
+`vercel.app` domain at the TLS layer — the TCP connection opens and is then
+reset once the hostname is seen, so the page loads only intermittently. Every
+`*.vercel.app` host fails the same way while `vercel.com` and the same project
+on a custom domain both load normally, so the block is on the wildcard domain
+rather than on any one deployment.
+
+`vite.config.ts` sets `base` to `/wedding-invitation/` for builds, because
+Pages serves the site from a sub-path rather than the domain root. Asset URLs
+in `src/config/invitation.ts` are built from `import.meta.env.BASE_URL` so they
+follow that base; dev still runs at a plain `/`.
+
+Pushing to `main` redeploys — `.github/workflows/deploy.yml` builds and
+publishes on every push.
